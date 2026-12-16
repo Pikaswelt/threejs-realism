@@ -1,0 +1,4 @@
+interface:
+  display_name: "Three.js Realism"
+  short_description: "Vom Szenenprompt zur getesteten 3D-Welt in vier Stufen"
+  default_prompt: "Nutze $threejs-realism für eine begehbare Sternwarte über einem Wolkenmeer bei Sonnenaufgang."
