@@ -5,6 +5,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 import validator from 'gltf-validator';
 
+const threeRoot = new URL('../', import.meta.resolve('three'));
+const exporter = new URL('../skills/threejs-realism/scripts/export-glb.mjs', import.meta.url);
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' });
 try {
   const page = await browser.newPage();
@@ -17,8 +19,8 @@ try {
       }}</script>` });
     if (!url.startsWith(base)) return route.abort();
     const path = url.slice(base.length);
-    const file = path === 'export.mjs' ? 'skills/threejs-realism/scripts/export-glb.mjs'
-      : 'node_modules/three/' + path;
+    const file = path === 'export.mjs' ? exporter : new URL(path, threeRoot);
+    if (file !== exporter && !file.href.startsWith(threeRoot.href)) return route.abort();
     return route.fulfill({ contentType: 'text/javascript', body: await readFile(file) });
   });
   await page.goto(base);
