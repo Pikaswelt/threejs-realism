@@ -2,8 +2,9 @@
 
 Ein Codex-Skill für fotorealistische 3D-Szenen. Beschreibe ein Motiv, lass es im Browser bauen oder übernimm eine bestehende Three.js-Szene in Unity oder Unreal Engine.
 
-![Eine schmale japanische Gasse nach dem Regen. Das Licht eines Fensters spiegelt sich im Asphalt.](docs/gasse.webp)
-*Japanische Wohngasse nach dem Regen · Konzeptbild mit ImageGen*
+[![Abendlicht und beleuchtete Fenster spiegeln sich in den Pfützen einer japanischen Wohngasse.](docs/previews/evening.webp)](docs/gallery/evening.png)
+
+*Japanische Wohngasse nach dem Regen · [Three.js-Quellcode](examples/alley.mjs) · [Originalbild](docs/gallery/evening.png)*
 
 ## Ausprobieren
 
@@ -20,11 +21,34 @@ $threejs-realism Eine japanische Wohngasse nach dem Regen.
 Hinter der Kurve leuchtet ein einziges Küchenfenster.
 ```
 
-## Was bleibt vom Originalprompt?
+## Galerie
 
-Alle vier Stufen verwenden denselben [Originalprompt zur japanischen Gasse](skills/threejs-realism/references/originalprompt.md). Stufe 1 gibt die Neufassung aus. Ab Stufe 2 setzt der Agent sie um und vergleicht die Aufnahmen mit der Beschreibung.
+Alle fünf Bilder stammen direkt aus dem Three.js-Canvas in Chromium. Geometrie, Materialien und Licht entstehen im Code. Ein Klick öffnet das jeweilige PNG mit 1600 × 900 Pixeln.
 
-Änderst du nur die Tageszeit, bleiben selbst die U-förmigen Rinnen und die Klimageräte erhalten. Wechselst du das Motiv, übernimmt der Skill die Bildidee. In einer alten Spinnerei können Lederriemen unter der Decke den Blick genauso in die Tiefe führen wie die Stromleitungen über der Gasse.
+| Gasse bei Sonnenaufgang | Radioteleskope in der Atacama |
+| --- | --- |
+| [![Morgenlicht fällt zwischen den Häusern auf die nasse Straße.](docs/previews/morning.webp)](docs/gallery/morning.png) | [![Weiße Parabolantennen vor einem Vulkangipfel in der Wüste.](docs/previews/atacama.webp)](docs/gallery/atacama.png) |
+| **Gewächshaus in der Mittagshitze** | **Titanarmbanduhr im Studiolicht** |
+| [![Die Dachstreben werfen Schatten zwischen zwei Reihen bepflanzter Tontöpfe.](docs/previews/greenhouse.webp)](docs/gallery/greenhouse.png) | [![Nahaufnahme einer Titanuhr mit blauem Zifferblatt und rotem Sekundenzeiger.](docs/previews/watch.webp)](docs/gallery/watch.png) |
+
+Die Gasse zeigt, was bei einer Änderung der Tageszeit passiert. Kameraposition, Häuser und Leitungen bleiben gleich. Morgens liegen die oberen Fenster im kühlen Himmelslicht. Abends spiegeln sich die warmen Fenster im Asphalt.
+
+Alle vier Stufen verwenden den [Originalprompt zur japanischen Gasse](skills/threejs-realism/references/originalprompt.md). Stufe 1 gibt die Neufassung aus. Ab Stufe 2 setzt der Agent sie um und vergleicht die Aufnahmen mit der Beschreibung.
+
+<details>
+<summary>Die fünf Bilder selbst rendern</summary>
+
+Die [Beispielszenen](examples) sind auf feste Kamerapositionen ausgelegt. Zum Rendern brauchst du Node.js, npm und Chromium. Führe diese Befehle im geklonten Repository aus und passe den Browserpfad bei Bedarf an.
+
+```sh
+npm install --no-save --package-lock=false three@0.187.0 playwright-core@1.66.0
+mkdir -p renders
+CHROMIUM=/usr/bin/chromium node examples/render.mjs all 1600 renders
+```
+
+Ersetze `all` durch `evening`, `morning`, `atacama`, `greenhouse` oder `watch`, um nur eine Ansicht zu rendern. Die Zahl gibt die Bildbreite in Pixeln an. Der [Renderer](examples/render.mjs) verwendet SwiftShader. Alle Bilder sind statische Ansichten. Die Beispiele enthalten keine interaktive Steuerung.
+
+</details>
 
 ## Eine Szene bauen oder übernehmen
 
