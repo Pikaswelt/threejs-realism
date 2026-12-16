@@ -1,6 +1,6 @@
 ---
 name: threejs-realism
-description: Verwandelt kurze Ideen in detaillierte Prompts für fotorealistische Three.js-Szenen. Erstellt und prüft auf Wunsch begehbare 3D-Welten, Kamerafahrten und Produktansichten im Browser. Vier Effort-Stufen von Prompt bis Blender mit Add-ons. Use for photoreal Three.js scene prompts, real-time implementation and visual look development.
+description: Erstellt Prompts und fotorealistische Three.js-Szenen für den Browser. Plant neue Szenen für Unity und Unreal Engine oder exportiert vorhandene Three.js-Projekte als GLB und importiert sie auf Wunsch ins Zielprojekt. Use for real-time Three.js scenes, glTF export, Unity or Unreal scene import and visual look development.
 ---
 
 # Three.js Realism
@@ -12,11 +12,23 @@ Lies `effort=1` bis `effort=4` oder die Namen unten als Steuerung für diesen Au
 | Effort | Ergebnis | Vorgehen |
 | --- | --- | --- |
 | **1 · prompt** (Standard) | Nur der fertige, kopierbare Szenenprompt | Abschnitt 1. Keine Tools für die Szenenproduktion starten. |
-| **2 · browser** | Lauffähige Three.js-Szene aus Code und geprüfte Ansichten | Den Prompt intern erstellen und vollständig ausführen, Abschnitte 1–4. |
-| **3 · blender** | Browser-Szene mit gezielt in Blender erzeugten Modellen oder vorberechnetem Licht | Wie 2, zusätzlich [Blender und Export](references/werkzeuge.md). |
+| **2 · browser** | Geprüfte Three.js-Szene oder Export für die gewählte Engine | Den Prompt intern erstellen und vollständig ausführen, Abschnitte 1–4. |
+| **3 · blender** | Szene mit Blender-Modellen oder vorberechnetem Licht | Wie 2, zusätzlich [Blender und Export](references/werkzeuge.md). |
 | **4 · studio** | Vollständige Produktion mit allen passenden Werkzeugen aus dem [Studio-Leitfaden](references/werkzeuge.md) | Wie 3, alle acht Werkzeuge prüfen, jedes sinnvolle verfügbare Werkzeug einsetzen und die Integration verifizieren. |
 
 Ohne Stufenangabe oder eindeutigen Umsetzungswunsch gilt **1**. „Nur Prompt“ begrenzt die Ausgabe auch bei höherer Stufe auf Text. In diesem Fall beschreibe den gewünschten Werkzeugeinsatz im Prompt. Beachte Vorgaben wie „nur Code“, „offline“ oder „keine externen Assets“ auf jeder Stufe.
+
+## Ziel wählen
+
+`target=web` ist der Standard. `target=unity`, `target=unreal` und `target=both` wählen Unity, Unreal Engine oder beide. Gleichwertige Angaben in Alltagssprache genügen. Das Ziel ist unabhängig vom Effort. „Für Unity“ allein bleibt ein Prompt. „Exportiere“ und „importiere“ sind Umsetzungsaufträge ab Stufe 2, sofern keine Stufe vorgegeben ist.
+
+Bei Engine-Zielen oder GLB-Aufträgen lies den [Leitfaden für Export und Import](references/engines.md). Unterscheide drei Fälle.
+
+- **Neue Szene.** Plane ab dem ersten Bauteil eine exportierbare Hierarchie. Bei Stufe 1 integriere Format, Importweg, Grenzen und Abnahmetest in den Prompt. Ab Stufe 2 erzeuge und prüfe die Datei.
+- **Bestehende Szene.** Übernimm den vorhandenen Stand. Springe direkt zum Export oder Import im Leitfaden. Erhalte Aussehen und Verhalten der ursprünglichen Szene. Überspringe die Neugestaltung und die Bildrecherche.
+- **Import ins Projekt.** Wenn der Nutzer die Übernahme wünscht und Projekt und Editor verfügbar sind, führe sie durch und prüfe das Ergebnis dort. Bei fehlendem Editor liefere die geprüfte Austauschdatei und genaue Schritte für das Zielprojekt.
+
+Bei Stufe 1 mit bestehender Szene beschreibe nur die nötigen Schritte der Übernahme als Prompt. Bei einem reinen Engine-Auftrag genügt die Prüfung der exportierten Szene und des erreichbaren Zielprojekts. Erstelle keine zusätzliche Webanwendung dafür. Wende die visuellen Prüfungen aus Abschnitt 4 im jeweiligen Ziel an.
 
 ## 1. Aus der Idee ein Bild entwickeln
 
@@ -24,12 +36,12 @@ Ohne Stufenangabe oder eindeutigen Umsetzungswunsch gilt **1**. „Nur Prompt“
 
 Suche erst bei der Umsetzung gezielt nach Bildreferenzen für Proportionen, Oberflächen aus der Nähe und die gewünschte Lichtsituation. Öffne und betrachte die Bilder mit den verfügbaren visuellen Werkzeugen. Beginne mit Nutzervorlagen. Beachte Offline-Vorgaben. Halte pro Referenz eine konkrete Beobachtung und ihre Auswirkung auf die Szene fest. Trenne Beobachtungen von Annahmen, falls Bilder fehlen.
 
-Schreibe einen ausführbaren Auftrag in der Sprache des Nutzers. Beginne mit einem Imperativ, der Motiv, Three.js, Browser-Echtzeit, Fotorealismus, HDR und indirektes Licht zusammenführt. Mache die Umsetzung vollständig im Code zum Standard. Fülle die vier Abschnitte mit konkreten Entscheidungen. Verknüpfe Ursache und sichtbare Wirkung, etwa die Lage eines Dachüberstands mit einer trockenen Stelle auf dem Boden.
+Schreibe einen ausführbaren Auftrag in der Sprache des Nutzers. Beginne mit einem Imperativ, der Motiv, Zielplattform, Echtzeitdarstellung, Fotorealismus, HDR und indirektes Licht zusammenführt. Für das Web verwende Three.js. Mache die Umsetzung vollständig im Code zum Standard. Fülle die vier Abschnitte mit konkreten Entscheidungen. Verknüpfe Ursache und sichtbare Wirkung, etwa die Lage eines Dachüberstands mit einer trockenen Stelle auf dem Boden.
 
 - **Kulisse und Motive.** Was zieht zuerst den Blick an? Welche Kanten rahmen das Motiv ein? Woran erkennt man Größe, Ort und Nutzung? Welche Details entdeckt man erst beim Näherkommen?
 - **Licht und Atmosphäre.** Woher kommt das stärkste Licht? Welche Flächen werfen es zurück? Welcher Materialkontrast prägt das Bild? Welche Rolle spielen Luft, Tageszeit und Umgebung?
 - **Kamera und Erlebnis.** Wo startet der Betrachter, was kann er tun, was verändert sich dabei? Lege eine zweite Ansicht fest, die etwas Neues zeigt.
-- **Entwicklungsablauf und Qualitätskriterien.** Beauftrage die ausführende KI ausdrücklich mit Bildrecherche und visueller Auswertung, Browserstart, echter Bedienung, Screenshots aus mehreren Perspektiven und iterativer Korrektur. Benenne mindestens einen motivspezifischen Fehler und eine Bewegung, die ihn aufdeckt. Fordere einen Vorher-Nachher-Vergleich und eine Prüfung der Echtzeitfähigkeit.
+- **Entwicklungsablauf und Qualitätskriterien.** Beauftrage die ausführende KI ausdrücklich mit Bildrecherche und visueller Auswertung, Start im Browser oder Zieleditor, echter Bedienung, Screenshots aus mehreren Perspektiven und iterativer Korrektur. Benenne mindestens einen motivspezifischen Fehler und eine Bewegung, die ihn aufdeckt. Fordere einen Vorher-Nachher-Vergleich und eine Prüfung der Echtzeitfähigkeit.
 
 Plane bei umfangreichen Szenen und erlaubter Delegation parallele Arbeit. Verteile unabhängige Arbeiten an Licht und Renderer, Raum und Geometrie, Requisiten und Materialien. Vereinbare vorher Maße, Achsen, Anschlusspunkte, Startwert für Zufallszahlen und Leistungsbudget. Eine Stelle integriert die Teile und beurteilt das Gesamtbild.
 
@@ -51,13 +63,13 @@ Erzeuge standardmäßig Geometrie, Oberflächen und Umgebung vollständig im Cod
 - **Bei Produktansichten** wähle Drehpunkt, Brennweite und Zoombereich so, dass Silhouette und wichtige Details lesbar bleiben. Nutze wandernde Glanzlichter, um die Oberflächenform zu zeigen.
 - **Bei Kamerafahrten oder festen Ansichten** komponiere Start, Enthüllung und Ende oder die gewünschte Einzelansicht. Erhalte vorgegebene Kameragrenzen. Nutze zusätzliche Prüfkameras nur in der Entwicklung.
 
-## 4. Im Browser prüfen und nacharbeiten
+## 4. Szene prüfen und nacharbeiten
 
-Starte das Projekt und öffne es im Browser. Bediene die Szene wie ein Nutzer. Gehe den Weg ab, drehe das Objekt oder spiele die Fahrt ab. Prüfe Eingabe, Größenänderung, Konsole und Shaderfehler. Ein erfolgreicher Build allein belegt keine Bildqualität.
+Starte das Projekt im Browser oder im gewünschten Editor. Bediene die Szene wie ein Nutzer. Gehe den Weg ab, drehe das Objekt oder spiele die Fahrt ab. Prüfe Eingabe, Größenänderung, Konsole und Shaderfehler. Ein erfolgreicher Build allein belegt keine Bildqualität.
 
 1. Speichere Screenshots von Startansicht, seitlichem oder umgekehrtem Blick und einer kritischen Nahaufnahme. Halte Seed, Kamera, Zeitpunkt und Bildgröße für den Vergleich fest.
 2. **Öffne die Aufnahmen und beurteile sie visuell.** Vergleiche mit den Referenzen. Prüfe zuerst Maßstab, Silhouette und Blickführung, dann Belichtung, Bodenkontakt, schwebende Objekte, Wiederholungen und Materialwirkung. Achte während der Bewegung auf Flimmern, durchdrungene Flächen, springende Reflexionen und pumpende Belichtung.
 3. Korrigiere die auffälligste Abweichung an der Ursache. Nimm dieselben Ansichten erneut auf und vergleiche sie nebeneinander. Wiederhole, bis die vereinbarten Merkmale stimmen und keine wesentlichen sichtbaren Fehler mehr offen sind oder eine konkrete Grenze erreicht ist.
-4. Miss die Framezeiten nach dem Aufwärmen auf dem kritischsten Abschnitt. Protokolliere Browser, Auflösung und Hardware- oder Software-Rendering. Optimiere gemessene Engpässe etwa durch Instancing, Detailstufen oder geringere Auflösung teurer Effekte. Prüfe danach erneut die Bildwirkung.
+4. Miss die Framezeiten nach dem Aufwärmen auf dem kritischsten Abschnitt. Protokolliere Browser oder Editor, Auflösung und Hardware- oder Software-Rendering. Optimiere gemessene Engpässe etwa durch Instancing, Detailstufen oder geringere Auflösung teurer Effekte. Prüfe danach erneut die Bildwirkung.
 
 Liefere Startbefehl, Steuerung, aussagekräftige Aufnahmen und einen kurzen Prüfbericht mit konkreten Verbesserungen und verbleibenden Grenzen. Nenne verwendete Referenzen. Falls Browser, WebGL oder Bildbetrachtung fehlen, führe mögliche Teilprüfungen durch und kennzeichne genau, was ungeprüft blieb.

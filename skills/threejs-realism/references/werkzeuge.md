@@ -1,6 +1,6 @@
 # Werkzeuge für Effort 3 und 4
 
-Three.js bleibt das Ziel für die interaktive Szene. Blender und die Add-ons dienen der Vorbereitung. Trenne Quelldateien, exportierte Browserdaten und optionale Videoausgaben. Ein Film ersetzt keinen Test der laufenden Szene.
+Für Unity und Unreal gilt zusätzlich der [Importleitfaden](engines.md). Blender und die Add-ons dienen der Vorbereitung. Trenne Quelldateien, exportierte Browserdaten und optionale Videoausgaben. Ein Film ersetzt keinen Test der laufenden Szene.
 
 ## Effort 3 · Blender und Export
 
@@ -8,7 +8,7 @@ Three.js bleibt das Ziel für die interaktive Szene. Blender und die Add-ons die
 2. **[Blender](https://github.com/blender/blender)** erzeugt diesen Teil möglichst reproduzierbar per Python. Verwende für ein Skript in einer neuen Szene beispielsweise `blender --background --factory-startup --python-exit-code 1 --python build_scene.py`. Speichere die Quelle separat. Nutze für statisches indirektes Licht bei Bedarf [Cycles Baking](https://docs.blender.org/manual/en/latest/render/cycles/baking.html) mit überlappungsfreien UV-Inseln und Randabstand. Vermeide doppelt eingerechnetes Licht.
 3. **[MCP for Blender](https://github.com/ahujasid/mcp-for-blender)** hilft bei interaktiver Szeneninspektion und Korrektur, wenn eine Verbindung bereitsteht. Prüfe zuerst die aktive Szene und arbeite in einer Kopie. Ohne Verbindung nutze das lokale Skript. Verwende eine bestehende Sitzung nur im Rahmen des Auftrags.
 
-Exportiere zuerst ein repräsentatives Teil als [GLB](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html). Überführe komplexe Shader in kompatible PBR-Karten. Lade es im Browser mit [GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html). Prüfe Abmessungen, Achsen, Normalen, Materialwirkung und gegebenenfalls Animationsclips. Binde gesonderte Lightmaps samt richtigem UV-Kanal explizit ein. Vergleiche die Ansicht mit Blender, bevor du den ganzen Satz exportierst.
+Exportiere zuerst ein repräsentatives Teil als [GLB](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html). Überführe komplexe Shader in kompatible PBR-Karten. Lade es für die Webansicht im Browser mit [GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html). Prüfe Abmessungen, Achsen, Normalen, Materialwirkung und gegebenenfalls Animationsclips. Binde gesonderte Lightmaps samt richtigem UV-Kanal explizit ein. Vergleiche die Ansicht mit Blender, bevor du den ganzen Satz exportierst.
 
 ## Effort 4 · Studio
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Three.js Realism"
-  short_description: "Vom Szenenprompt zur getesteten 3D-Welt in vier Stufen"
-  default_prompt: "Nutze $threejs-realism für eine begehbare Sternwarte über einem Wolkenmeer bei Sonnenaufgang."
+  short_description: "3D-Szenen für Web, Unity und Unreal Engine"
+  default_prompt: "Nutze $threejs-realism für eine japanische Wohngasse nach dem Regen, die ich in Unity oder Unreal Engine importieren kann."

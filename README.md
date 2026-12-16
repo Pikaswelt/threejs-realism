@@ -1,43 +1,81 @@
 # Three.js Realism
 
-Ein deutschsprachiger Agent Skill für fotorealistische Three.js-Szenen. Eine kurze Idee genügt. Standardmäßig erhältst du einen fertigen Prompt, den du direkt weiterverwenden kannst.
+Ein Codex-Skill für fotorealistische 3D-Szenen. Beschreibe ein Motiv, lass es im Browser bauen oder übernimm eine bestehende Three.js-Szene in Unity oder Unreal Engine.
 
-> $threejs-realism Eine stillgelegte Sternwarte über einem Wolkenmeer. Das erste Sonnenlicht fällt durch den Spalt der Kuppel.
+![Eine schmale japanische Gasse nach dem Regen. Das Licht eines Fensters spiegelt sich im Asphalt.](docs/gasse.webp)
+*Japanische Wohngasse nach dem Regen · Konzeptbild mit ImageGen*
 
-Der Skill beschreibt, welche Details die Sternwarte glaubwürdig machen, wie das Licht auf die Materialien fällt und wohin sich die Kamera bewegt. Er formuliert auch konkrete Tests. Bei einer Drehung der Kuppel soll etwa der Lichtstreifen mit der Öffnung wandern.
+## Ausprobieren
 
-## Effort wählen
-
-| Aufruf | Ergebnis |
-| --- | --- |
-| `$threejs-realism Eine Sternwarte bei Sonnenaufgang` | **1 · prompt** liefert nur den ausgearbeiteten Prompt. |
-| `$threejs-realism effort=2 Bau die Sternwarte begehbar.` | **2 · browser** setzt die Szene in Three.js um, testet sie im Browser und verbessert sie anhand von Screenshots. |
-| `$threejs-realism effort=3 Modelliere das Teleskop in Blender.` | **3 · blender** ergänzt die Browser-Szene um Blender-Modelle oder vorberechnetes Licht. |
-| `$threejs-realism effort=4 Baue eine gläserne Therme mit einem Wasserfall und exportiere zusätzlich eine Kamerafahrt.` | **4 · studio** prüft alle acht Werkzeuge und nutzt die verfügbaren, die zur Szene passen. |
-
-Die Namen `prompt`, `browser`, `blender` und `studio` funktionieren auch als Werte für `effort`. Ein ausdrücklicher Umsetzungsauftrag wählt die passende Stufe. Mit „nur Prompt“ kannst du dir auch für eine höhere Stufe ausschließlich die Anweisung schreiben lassen.
-
-## In Codex installieren
-
-Gib Codex diesen Auftrag, falls der Skill noch fehlt.
+Kopiere diese Zeile in Codex.
 
 ```text
 Installiere mit $skill-installer den Skill aus https://github.com/Pikaswelt/threejs-realism/tree/main/skills/threejs-realism
 ```
 
-Alternativ kannst du ihn unter Linux oder macOS aus einem frischen Klon kopieren.
+Starte eine neue Sitzung. Mit einer kurzen Idee erhältst du zunächst einen ausgearbeiteten Prompt.
 
-```sh
-git clone https://github.com/Pikaswelt/threejs-realism.git
-ziel="${CODEX_HOME:-$HOME/.codex}/skills"
-mkdir -p "$ziel"
-cp -R threejs-realism/skills/threejs-realism "$ziel/"
+```text
+$threejs-realism Eine japanische Wohngasse nach dem Regen.
+Hinter der Kurve leuchtet ein einziges Küchenfenster.
 ```
 
-Starte danach eine neue Codex-Sitzung. Der Skill enthält Anweisungen. Er installiert keine 3D-Programme, Add-ons oder Modelle.
+## Eine Szene bauen oder übernehmen
 
-## Voraussetzungen
+**Für beide Engines vorbereiten**
 
-Für die Umsetzung braucht der Agent Zugriff auf das Projekt und für die visuelle Prüfung einen Browser mit 3D-Unterstützung und Bildbetrachtung. Ab Stufe 3 kommt Blender hinzu. Stufe 4 berücksichtigt Codex, Blender, MCP for Blender, Building Tools, FLIP Fluids, BlenderKit, Camera Shakify und Real-ESRGAN. Fehlt ein Werkzeug, nennt der Agent die Einschränkung und nutzt eine geeignete Alternative, soweit der Auftrag das zulässt.
+```text
+$threejs-realism effort=2 target=both
+Baue die Gasse begehbar. Exportiere sie als GLB.
+Die Haustüren sollen sich später einzeln öffnen lassen.
+```
 
-[Skill lesen](skills/threejs-realism/SKILL.md) · [Drei Szenenbeispiele](skills/threejs-realism/references/beispiele.md) · [Werkzeuge und Export](skills/threejs-realism/references/werkzeuge.md)
+**Eine vorhandene Szene importieren**
+
+```text
+$threejs-realism Importiere die Szene aus ./web in mein Unity-Projekt
+unter ./Museum. Prüfe, ob die Türen im Play Mode richtig schwenken.
+```
+
+Für Unreal kannst du direkt die `.uproject` angeben. Der Agent prüft zuerst, welcher Importer im Projekt verfügbar ist. Fehlt der Editor, erhältst du die Exportdatei mit den passenden Importschritten.
+
+[**Testlaterne herunterladen**](https://raw.githubusercontent.com/Pikaswelt/threejs-realism/main/docs/lantern.glb) · GLB · 18,4 KiB
+
+Die Laterne ist vom Sockel bis zur Kappe genau einen Meter hoch. Sie besteht aus zwölf Teilen. Der kleine Schalter markiert die Vorderseite. Damit kannst du Maßstab, Ausrichtung und Hierarchie vor dem Import einer großen Szene prüfen.
+
+| Ziel | So öffnest du die Testdatei |
+| --- | --- |
+| `target=unity` | Mit [glTFast](https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@6.0/manual/ImportEditor.html) die GLB in `Assets` ablegen und das erzeugte Prefab in die Szene ziehen. |
+| `target=unreal` | Mit [Interchange](https://dev.epicgames.com/documentation/en-us/unreal-engine/importing-assets-using-interchange-in-unreal-engine) im Editor **File > Import Into Level** wählen und die GLB öffnen. |
+| `target=both` | Dieselbe Datei in beiden Editoren öffnen und die Abmessungen vergleichen. |
+
+GLB überträgt Geometrie, PBR-Materialien und geeignete Animationsclips. Für JavaScript-Steuerung, eigene Shader und Kollisionen plant der Skill die Umsetzung in der jeweiligen Engine. [Export und Import im Detail](skills/threejs-realism/references/engines.md)
+
+## Aufwand wählen
+
+Ohne Zielangabe gilt `target=web`. Der Aufwand lässt sich unabhängig davon wählen.
+
+| Effort | Ergebnis |
+| --- | --- |
+| `1` · `prompt` | Fertiger Szenenprompt. Standard bei einer Motivbeschreibung. |
+| `2` · `browser` | Umsetzung in Three.js mit visuellen Tests oder direkter Export einer vorhandenen Szene. |
+| `3` · `blender` | Zusätzlich Modelle oder vorberechnetes Licht aus Blender. |
+| `4` · `studio` | Der Agent prüft alle acht [Werkzeuge](skills/threejs-realism/references/werkzeuge.md) und setzt die passenden verfügbaren ein. |
+
+„Baue“, „exportiere“ und „importiere“ starten die Umsetzung auch ohne Zahl. Mit „nur Prompt“ bleibt die Ausgabe auf Text beschränkt. Der Skill installiert keine Editoren oder Add-ons.
+
+[Skill lesen](skills/threejs-realism/SKILL.md) · [Drei Szenenbeispiele](skills/threejs-realism/references/beispiele.md) · [GLB-Exporter](skills/threejs-realism/scripts/export-glb.mjs)
+
+<details>
+<summary>Exporttest lokal ausführen</summary>
+
+Der Test benötigt Node.js und Chromium. Führe die Befehle im geklonten Repository aus und passe den Browserpfad bei Bedarf an.
+
+```sh
+npm install --no-save --package-lock=false three@0.187.0 playwright-core@1.66.0 gltf-validator@2.0.0-dev.3.10
+CHROMIUM=/usr/bin/chromium node tests/export.mjs
+```
+
+Der Test erzeugt die Laterne in Chromium, prüft den Download mit dem Khronos-Validator und lädt die Datei erneut in Three.js. Eine separate Variante testet die Animation des Schalters. Mit `--write-sample` aktualisierst du die Testdatei. Den Import in Unity und Unreal prüfst du im jeweiligen Editor.
+
+</details>
