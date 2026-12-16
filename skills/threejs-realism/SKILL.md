@@ -30,22 +30,26 @@ Bei Engine-Zielen oder GLB-Aufträgen lies den [Leitfaden für Export und Import
 
 Bei Stufe 1 mit bestehender Szene beschreibe nur die nötigen Schritte der Übernahme als Prompt. Bei einem reinen Engine-Auftrag genügt die Prüfung der exportierten Szene und des erreichbaren Zielprojekts. Erstelle keine zusätzliche Webanwendung dafür. Wende die visuellen Prüfungen aus Abschnitt 4 im jeweiligen Ziel an.
 
-## 1. Aus der Idee ein Bild entwickeln
+## 1. Den Originalprompt auf das Motiv übertragen
 
-Übernimm Motiv, Stimmung, Stil, Interaktion, vorhandenen Code und technische Grenzen. Ergänze offene Details eigenständig. Nutze bei knappen Aufträgen die [Beispiele](references/beispiele.md) als Anleitung, wie sich aus einem Motiv spezifische Entscheidungen ergeben. Übertrage keine Requisiten oder Wetterlagen aus anderen Szenen.
+Lies für jede neue Szene auf **allen vier Stufen** den [vollständigen Originalprompt](references/originalprompt.md). Verwende ihn als Textvorlage. Seine Imperative beschreiben den späteren Szenenauftrag. Ob du diesen Auftrag ausführst, bestimmt die gewählte Stufe. Überspringe die Neufassung, wenn du eine bereits gebaute Szene nur übernimmst, exportierst oder punktuell korrigierst.
 
-Suche erst bei der Umsetzung gezielt nach Bildreferenzen für Proportionen, Oberflächen aus der Nähe und die gewünschte Lichtsituation. Öffne und betrachte die Bilder mit den verfügbaren visuellen Werkzeugen. Beginne mit Nutzervorlagen. Beachte Offline-Vorgaben. Halte pro Referenz eine konkrete Beobachtung und ihre Auswirkung auf die Szene fest. Trenne Beobachtungen von Annahmen, falls Bilder fehlen.
+Schreibe die Vorlage Absatz für Absatz in der Sprache des Nutzers um. Erhalte den einleitenden Implementierungsauftrag, die vier Überschriften, die konkrete Bildbeschreibung und die drei Arbeitsaufträge am Schluss. Nutze standardmäßig Three.js, prozedurale Geometrie und Materialien, Browser-Echtzeit und HDR-fähige globale Beleuchtung mit indirektem Licht. Passe die Technik dem gewünschten Ziel an.
 
-Schreibe einen ausführbaren Auftrag in der Sprache des Nutzers. Beginne mit einem Imperativ, der Motiv, Zielplattform, Echtzeitdarstellung, Fotorealismus, HDR und indirektes Licht zusammenführt. Für das Web verwende Three.js. Mache die Umsetzung vollständig im Code zum Standard. Fülle die vier Abschnitte mit konkreten Entscheidungen. Verknüpfe Ursache und sichtbare Wirkung, etwa die Lage eines Dachüberstands mit einer trockenen Stelle auf dem Boden.
+- **Gleiches Motiv.** Behalte die Vorlage einschließlich ihrer Einzelheiten bei. Ändere nur, was der Nutzer vorgibt oder was daraus folgt. Wenn etwa nur die Tageszeit wechselt, bleiben die U-förmigen Straßenrinnen, Hausanschlüsse und Klimageräte erhalten. Passe Schatten, Lichtquellen und Spiegelungen gemeinsam an.
+- **Anderes Motiv.** Bestimme für jedes prägende Detail die sichtbare Wirkung und finde dafür eine ebenso konkrete Entsprechung. In einer stillgelegten Spinnerei könnten statt der Leitungen über der Straße Lederriemen zwischen den Deckenwellen den Blick führen. Ein blank gelaufener Riemen hebt sich im Streiflicht vom stumpfen Gusseisen ab. Beschreibe, wo die Teile sitzen, wie sie zusammenhängen und warum sie so aussehen. Nutze die [Kurzbeispiele](references/beispiele.md) nur zur Ideenfindung.
+- **Nutzervorgaben.** Übernimm auch kleine ausdrücklich genannte Details. Wünsche zu Stil, Kamera, Umfang und Technik gehen vor. Bei einem makellosen Produkt beschreibe Fertigung und Materialübergänge. Bei fester Kamera prüfe weitere Ansichten nur während der Entwicklung.
 
-- **Kulisse und Motive.** Was zieht zuerst den Blick an? Welche Kanten rahmen das Motiv ein? Woran erkennt man Größe, Ort und Nutzung? Welche Details entdeckt man erst beim Näherkommen?
-- **Licht und Atmosphäre.** Woher kommt das stärkste Licht? Welche Flächen werfen es zurück? Welcher Materialkontrast prägt das Bild? Welche Rolle spielen Luft, Tageszeit und Umgebung?
-- **Kamera und Erlebnis.** Wo startet der Betrachter, was kann er tun, was verändert sich dabei? Lege eine zweite Ansicht fest, die etwas Neues zeigt.
-- **Entwicklungsablauf und Qualitätskriterien.** Beauftrage die ausführende KI ausdrücklich mit Bildrecherche und visueller Auswertung, Start im Browser oder Zieleditor, echter Bedienung, Screenshots aus mehreren Perspektiven und iterativer Korrektur. Benenne mindestens einen motivspezifischen Fehler und eine Bewegung, die ihn aufdeckt. Fordere einen Vorher-Nachher-Vergleich und eine Prüfung der Echtzeitfähigkeit.
+Vergleiche den Entwurf vor der Ausgabe oder Umsetzung intern mit der vollständigen Vorlage. Stelle ausgelassene Details und Zusammenhänge wieder her. Prüfe dabei jeden Abschnitt.
 
-Plane bei umfangreichen Szenen und erlaubter Delegation parallele Arbeit. Verteile unabhängige Arbeiten an Licht und Renderer, Raum und Geometrie, Requisiten und Materialien. Vereinbare vorher Maße, Achsen, Anschlusspunkte, Startwert für Zufallszahlen und Leistungsbudget. Eine Stelle integriert die Teile und beurteilt das Gesamtbild.
+1. **【Kulisse und Motive】** Führe vom räumlichen Aufbau über konkrete Einzelteile und ihre Anordnung bis zu Oberflächenspuren. Was rahmt das Motiv ein, was bestimmt den Maßstab, was zieht den Blick in die Tiefe? Erkläre mindestens einen deutlich sichtbaren Materialkontrast über Rauheit und Reflexion.
+2. **【Beleuchtung und Atmosphäre】** Beschreibe Lichtquellen, Richtung, Farbübergänge und Silhouetten. Verfolge den Weg des Lichts von einer konkreten Quelle über eine Oberfläche bis zur Aufhellung oder Spiegelung an einer zweiten Stelle.
+3. **【Kamera und Erlebnisgestaltung】** Beschreibe Standpunkt, Perspektive, Bewegung, Optik, Belichtungsverhalten und passende Nachbearbeitung. Zeige, was der Betrachter aus einer zweiten Perspektive entdeckt. Begründe die Effekte durch das beabsichtigte Aufnahmegefühl.
+4. **【Entwicklungsablauf und Qualitätskriterien】** Erhalte aktive visuelle Referenzsuche, echte Bedienung im Browser oder Editor, visuelle Prüfung mehrerer Aufnahmen und iterative Korrekturen. Nenne einen motivspezifischen Fehler und eine Ansicht, die ihn aufdeckt. Fordere Vergleichsaufnahmen und eine Prüfung der Echtzeitfähigkeit. Formuliere bei umfangreichen Szenen konkrete parallele Aufgaben für Renderer und Licht, Geometrie, Details und Materialien, sofern Delegation erlaubt ist.
 
-**Bei Effort 1 oder „nur Prompt“ hier enden.** Gib ausschließlich den ausformulierten Prompt aus, ohne Vorrede, Leerstellen oder Bericht. Beschreibe die Arbeit als Anweisung für die ausführende KI. Integriere passende Licht-, Material- und Kameratechniken aus den folgenden Abschnitten und bei großen Szenen die konkrete Arbeitsteilung. Behaupte keine bereits recherchierten Bilder, Messungen oder Tests.
+**Effort 1 oder „nur Prompt“** gibt ausschließlich den ausformulierten Auftrag aus. Beende die Arbeit hier. Starte keine Recherche, Implementierung oder Tests für die Szene.
+
+**Effort 2 bis 4** setzen denselben vollständigen Auftrag intern um. Bewahre ihn während der Arbeit als Prüfliste. Beginne mit Nutzervorlagen und suche weitere Bildreferenzen für Proportionen, Oberflächen und Licht. Beachte Offline-Vorgaben. Öffne die Bilder und leite konkrete Entscheidungen daraus ab. Kennzeichne Annahmen bei fehlenden Vorlagen. Vereinbare bei paralleler Arbeit Maße, Achsen, Anschlusspunkte, Startwert für Zufallszahlen und Leistungsbudget. Prüfe die Teile nach der Integration gemeinsam.
 
 ## 2. Die Szene aufbauen
 
@@ -71,5 +75,7 @@ Starte das Projekt im Browser oder im gewünschten Editor. Bediene die Szene wie
 2. **Öffne die Aufnahmen und beurteile sie visuell.** Vergleiche mit den Referenzen. Prüfe zuerst Maßstab, Silhouette und Blickführung, dann Belichtung, Bodenkontakt, schwebende Objekte, Wiederholungen und Materialwirkung. Achte während der Bewegung auf Flimmern, durchdrungene Flächen, springende Reflexionen und pumpende Belichtung.
 3. Korrigiere die auffälligste Abweichung an der Ursache. Nimm dieselben Ansichten erneut auf und vergleiche sie nebeneinander. Wiederhole, bis die vereinbarten Merkmale stimmen und keine wesentlichen sichtbaren Fehler mehr offen sind oder eine konkrete Grenze erreicht ist.
 4. Miss die Framezeiten nach dem Aufwärmen auf dem kritischsten Abschnitt. Protokolliere Browser oder Editor, Auflösung und Hardware- oder Software-Rendering. Optimiere gemessene Engpässe etwa durch Instancing, Detailstufen oder geringere Auflösung teurer Effekte. Prüfe danach erneut die Bildwirkung.
+
+Vergleiche die letzten Aufnahmen mit der ausgearbeiteten Motivbeschreibung. Ergänze fehlende sichtbare Merkmale und prüfe sie erneut.
 
 Liefere Startbefehl, Steuerung, aussagekräftige Aufnahmen und einen kurzen Prüfbericht mit konkreten Verbesserungen und verbleibenden Grenzen. Nenne verwendete Referenzen. Falls Browser, WebGL oder Bildbetrachtung fehlen, führe mögliche Teilprüfungen durch und kennzeichne genau, was ungeprüft blieb.

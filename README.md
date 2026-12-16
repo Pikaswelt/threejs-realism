@@ -20,6 +20,12 @@ $threejs-realism Eine japanische Wohngasse nach dem Regen.
 Hinter der Kurve leuchtet ein einziges Küchenfenster.
 ```
 
+## Was bleibt vom Originalprompt?
+
+Alle vier Stufen verwenden denselben [Originalprompt zur japanischen Gasse](skills/threejs-realism/references/originalprompt.md). Stufe 1 gibt die Neufassung aus. Ab Stufe 2 setzt der Agent sie um und vergleicht die Aufnahmen mit der Beschreibung.
+
+Änderst du nur die Tageszeit, bleiben selbst die U-förmigen Rinnen und die Klimageräte erhalten. Wechselst du das Motiv, übernimmt der Skill die Bildidee. In einer alten Spinnerei können Lederriemen unter der Decke den Blick genauso in die Tiefe führen wie die Stromleitungen über der Gasse.
+
 ## Eine Szene bauen oder übernehmen
 
 **Für beide Engines vorbereiten**
